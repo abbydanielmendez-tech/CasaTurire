@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.vercel
+.env*
+# originales pesados: el sitio usa los de public/
+arte/cuadros
+arte/salida
+arte/maqueta/plano.png
+__pycache__
+*.blend1

@@ -1,0 +1,9 @@
+---
+// Cierre de cada página: la línea dorada llega a la siguiente parada
+import { rutas, nombres, type Idioma, type Pagina } from '../datos/hotel'; import { fotos as F } from '../datos/fotos'; import Foto from './Foto.astro';
+interface Props { l: Idioma; a: Pagina; foto: string; frase: string; pos?: string } const { l, a, foto, frase, pos } = Astro.props; const T = { en: 'Continue to', es: 'Siga hacia' };
+---
+<section class="sigue oscuro" data-hilo=".035,0 .035,.5 .06,.5" data-hilo-v=".02,0 .02,.1"><a class="z" href={rutas[a][l]}><Foto n={foto} alt={F[foto][l]} sizes="(max-width: 760px) 190vw, 100vw" pos={pos} /><span class="sigue__t"><span>{T[l]}</span><b>{nombres[a][l]}</b><span class="sigue__f">{frase}</span></span></a></section>
+<style>
+  .sigue { position: relative; background: #2a2f2e; } .sigue > a:first-child { display: block; text-decoration: none; position: relative; } .sigue :global(.foto) { height: clamp(380px, 46vw, 660px); } .sigue :global(img) { transition: scale 1.6s var(--sale); } @media (hover: hover) { .sigue > a:first-child:hover :global(img) { scale: 1.03; } } .sigue > a:first-child::after { content: ''; position: absolute; inset: 0; background: linear-gradient(75deg, rgb(20 24 23/.82), rgb(20 24 23/.34) 52%, rgb(20 24 23/.1)); } .sigue > a:first-child:focus-visible { outline-offset: -6px; } .sigue__t { position: absolute; z-index: 2; left: calc(var(--m) + clamp(0px, 5vw, 90px)); bottom: clamp(40px, 6vw, 92px); display: grid; gap: 8px; max-width: min(600px, 62vw); } .sigue__t b { font: 400 clamp(2.8rem, 6.6vw, 6.8rem)/.95 var(--serif); text-transform: uppercase; } .sigue__f { max-width: 27em; margin-top: 8px; } @media (max-width: 760px) { .sigue :global(.foto) { height: 480px; } .sigue__t { left: calc(var(--m) + 8px); bottom: 48px; max-width: none; right: calc(var(--m) + 60px); } }
+</style>

@@ -1,0 +1,3 @@
+import { hotel, idiomas, rutas } from '../datos/hotel';
+const u = (r: string) => hotel.sitio + r;
+export const GET = () => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.values(rutas).flatMap((r) => idiomas.map((l) => `<url><loc>${u(r[l])}</loc>${idiomas.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${u(r[x])}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${u(r.en)}"/></url>`)).join('\n')}\n</urlset>\n`, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

@@ -1,0 +1,19 @@
+---
+// Apertura de las páginas interiores: foto a pantalla completa con profundidad, titular arriba y ficha abajo, como en el recorrido
+import Titular from './Titular.astro'; import Foto from './Foto.astro'; import type { Idioma } from '../datos/hotel';
+interface Props { l: Idioma; foto: string; alt: string; titulo: string; texto: string; linea: string; lineaV?: string; foco?: string; pos?: string; ficha?: [string, string][] }
+const { foto, alt, titulo, texto, linea, lineaV, foco = '.5,.5', pos = '.5,.5', ficha } = Astro.props; const [px, py] = pos.split(',').map((x) => Number(x) * 100 + '%');
+---
+<section class="portada oscuro" data-escena-alta data-escena={foto} data-linea={linea} data-linea-v={lineaV} data-foco={foco} data-pos={pos}>
+  <Foto n={foto} alt={alt} pronto sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" clase="portada__foto" pos={`${px} ${py}`} /><canvas aria-hidden="true"></canvas><div class="portada__sombra"></div>
+  <Titular t={titulo} como="h1" />
+  <div class="portada__bajo">{ficha && <dl class="ficha">{ficha.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}<p>{texto}</p></div>
+</section>
+<script>
+  import { portada } from '../guiones/portada'; const p = document.querySelector<HTMLElement>('[data-escena]'); if (p && document.documentElement.classList.contains('vivo')) portada(p).catch((e) => console.warn(e));
+</script>
+<style>
+  .portada { position: relative; height: 100svh; min-height: 560px; overflow: clip; color: #fff; background: #4d5052; } .portada :global(.portada__foto), .portada canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .portada canvas { opacity: 0; transition: opacity .6s; } .portada:global(.portada--lista) canvas { opacity: 1; } .portada__sombra { position: absolute; inset: 0; background: linear-gradient(rgb(28 30 32/.72), rgb(28 30 32/.26) 30%, transparent 50%, rgb(28 30 32/.74)); }
+  .portada :global(h1) { position: absolute; left: 0; right: 0; top: calc(var(--cab) + 3vh); padding-inline: var(--m); text-align: center; text-shadow: 0 1px 26px rgb(20 22 24/.42); opacity: calc(1 - var(--y, 0) * 9); } .portada__bajo { position: absolute; left: var(--m); right: calc(var(--m) + 90px); bottom: clamp(30px, 5.4vh, 60px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; opacity: calc((.64 - var(--y, 0)) * 8); } .portada .ficha { width: min(360px, 34vw); --raya: rgb(255 255 255/.42); --humo: #fff; } .portada .ficha :global(div) { padding: 7px 0; } .portada__bajo p { max-width: 27em; line-height: 1.55; } .portada__bajo .ficha + p { text-align: right; }
+  @media (max-width: 760px) { .portada__bajo { flex-direction: column-reverse; align-items: stretch; gap: 18px; right: var(--m); } .portada .ficha { width: auto; padding-right: 72px; } .portada__bajo p, .portada__bajo .ficha + p { text-align: left; padding-right: 0; } .portada__bajo p:last-child:first-child { padding-right: 72px; } }
+</style>

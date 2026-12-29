@@ -1,0 +1,8 @@
+---
+// Franja de reserva: abre el panel de fechas; sin JavaScript lleva directo al motor del hotel
+import { reservar, type Idioma } from '../datos/hotel'; import { ui, tarifaIncluye } from '../datos/textos'; interface Props { l: Idioma } const { l } = Astro.props;
+---
+<section class="fecha" id="despues" aria-label={ui.fechas[l]}><a class="fecha__campos" href={reservar(l)} data-reservar><span><small>{ui.entrada[l]}</small><b>{ui.sinFecha[l]}</b></span><span><small>{ui.salida[l]}</small><b>{ui.sinFecha[l]}</b></span><i class="boton">{ui.ver[l]}</i></a><p>{ui.incluye[l]}: {tarifaIncluye.map((x) => x[l].charAt(0).toLowerCase() + x[l].slice(1)).join(', ').replace(/wiFi/g, 'WiFi').replace('à la', 'à la')}.</p></section>
+<style>
+  .fecha { position: relative; z-index: 3; background: var(--papel-luz); padding: 22px var(--m); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 90px); align-items: center; } .fecha__campos { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 0 clamp(18px, 2.6vw, 44px); text-decoration: none; } .fecha__campos span { display: grid; padding: 8px 0; border-bottom: 1px solid var(--tinta); } .fecha small { font-size: .88rem; color: var(--humo); } .fecha b { font-weight: 500; } .fecha i { font-style: normal; min-height: 54px; } .fecha p { font-size: .94rem; line-height: 1.5; color: var(--humo); } @media (max-width: 960px) { .fecha { grid-template-columns: 1fr; padding-block: 26px 30px; } } @media (max-width: 560px) { .fecha__campos { grid-template-columns: 1fr 1fr; row-gap: 18px; } .fecha i { grid-column: 1/-1; } }
+</style>

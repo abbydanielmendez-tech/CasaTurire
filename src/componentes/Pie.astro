@@ -1,0 +1,20 @@
+---
+import { hotel, rutas, nombres, reservar, type Idioma, type Pagina } from '../datos/hotel'; import { ui } from '../datos/textos'; import Emblema from './Emblema.astro';
+interface Props { l: Idioma } const { l } = Astro.props; const P: Pagina[] = ['habitaciones', 'gastronomia', 'experiencias', 'bienestar', 'celebraciones', 'finca', 'galeria', 'contacto'];
+const menus = [['desayuno', { en: 'Breakfast', es: 'Desayuno' }], ['carta', { en: 'À la carte', es: 'A la carta' }], ['grill', { en: 'Grill', es: 'Grill' }], ['piscina', { en: 'Pool', es: 'Piscina' }]] as const; const redes = [['Instagram', hotel.instagram], ['Facebook', hotel.facebook], ['YouTube', hotel.youtube], ['Tripadvisor', hotel.tripadvisor]];
+---
+<footer class="pie oscuro">
+  <div class="pie__alto"><a class="pie__marca" href={rutas.inicio[l]} aria-label={hotel.nombre}><Emblema /><span>Casa Turire</span></a><a class="boton" href={reservar(l)} data-reservar>{ui.reservar[l]}</a></div>
+  <div class="pie__cols">
+    <div><h2>{ui.contacto[l]}</h2><ul><li>{ui.reservas[l]} <a href={`tel:${hotel.telefonoReservas[0]}`}>{hotel.telefonoReservas[1]}</a></li><li>{ui.recepcion[l]} <a href={`tel:${hotel.telefonoHotel[0]}`}>{hotel.telefonoHotel[1]}</a></li><li><a href={`mailto:${hotel.correoReservas}`}>{hotel.correoReservas}</a></li><li><a href={hotel.mapa} target="_blank" rel="noopener">Turrialba, Costa Rica <span class="oculto">{ui.nueva[l]}</span></a></li></ul></div>
+    <div><h2>{ui.descubrir[l]}</h2><ul class="pie__doble">{P.map((p) => <li><a href={rutas[p][l]}>{nombres[p][l]}</a></li>)}</ul></div>
+    <div><h2>{ui.documentos[l]}</h2><ul>{menus.map(([a, n]) => <li><a href={`/menus/casa-turire-${a}.pdf`} target="_blank" rel="noopener">{n[l]} <span class="oculto">{ui.nueva[l]}</span></a></li>)}</ul></div>
+    <div><h2>{ui.seguir[l]}</h2><ul>{redes.map(([n, u]) => <li><a href={u} target="_blank" rel="noopener">{n} <span class="oculto">{ui.nueva[l]}</span></a></li>)}</ul></div>
+  </div>
+  <div class="pie__bajo"><p>Hotel Casa Turire, Turrialba, Costa Rica</p><p lang="es">Generado por House Studio</p></div>
+</footer>
+<style>
+  .pie { position: relative; z-index: 3; background: var(--bosque-hondo); padding: clamp(64px, 7vw, 110px) var(--m) 34px; } .pie__alto { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: clamp(44px, 5vw, 76px); } .pie__marca { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); text-decoration: none; font: 400 clamp(2.3rem, 5.4vw, 5.6rem)/.95 var(--serif); text-transform: uppercase; } .pie__marca :global(.emblema) { width: 1.05em; --fondo-emblema: var(--bosque-hondo); }
+  .pie__cols { display: grid; grid-template-columns: 1.35fr 1.3fr .8fr .8fr; gap: 44px clamp(28px, 4vw, 70px); padding-top: 40px; border-top: 1px solid var(--raya); } .pie h2 { font-size: 1.35rem; margin-bottom: 14px; color: var(--oro-luz); } .pie li { color: #c3cdc7; } .pie li a { display: inline-block; padding: 6px 0; color: #f1efe9; text-decoration: none; } @media (hover: hover) { .pie li a:hover { text-decoration: underline; text-underline-offset: 5px; } } .pie__doble { columns: 2; column-gap: 24px; } .pie__doble li { break-inside: avoid; }
+  .pie__bajo { padding-right: 84px; display: flex; justify-content: space-between; gap: 8px 30px; flex-wrap: wrap; margin-top: clamp(48px, 6vw, 90px); padding-top: 22px; border-top: 1px solid var(--raya); font-size: .92rem; color: #b6c1bb; } @media (max-width: 960px) { .pie__cols { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .pie__cols { grid-template-columns: 1fr 1fr; } .pie__cols > :nth-child(-n+2) { grid-column: 1/-1; } .pie { padding-bottom: 104px; } }
+</style>

@@ -1,0 +1,6 @@
+---
+import medidas from '../datos/medidas.json';
+interface Props { n: string; alt: string; sizes?: string; pronto?: boolean; razon?: string; pos?: string; clase?: string; estilo?: string }
+const { n, alt, sizes = '100vw', pronto = false, razon, pos, clase = '', estilo = '' } = Astro.props; const m = (medidas as Record<string, { w: number; h: number; a: number[]; c: string }>)[n]; if (!m) throw new Error('Falta la foto ' + n); const u = (w: number) => `/fotos/${n}-${w}.webp`;
+---
+<div class:list={['foto', clase]} style={`--c:${m.c};${razon ? `aspect-ratio:${razon};` : ''}${estilo}`}><img src={u(m.a[Math.min(1, m.a.length - 1)])} srcset={m.a.map((w) => `${u(w)} ${w}w`).join(', ')} sizes={sizes} width={m.w} height={m.h} alt={alt} loading={pronto ? 'eager' : 'lazy'} fetchpriority={pronto ? 'high' : undefined} decoding="async" style={pos ? `object-position:${pos}` : undefined} /></div>

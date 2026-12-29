@@ -1,0 +1,6 @@
+---
+// Titular en palabras sueltas para poder animarlas; quien usa lector de pantalla oye la frase completa
+interface Props { t: string; como?: 'h1' | 'h2' | 'h3' | 'p'; clase?: string; id?: string; ver?: boolean }
+const { t, como: E = 'h2', clase = '', id, ver = true } = Astro.props; const p = t.split(' ');
+---
+<E class:list={['sube', clase]} id={id} data-ver={ver ? '' : undefined} style={`--n:${p.length}`}>{p.map((x, i) => <><span class="pal"><span style={`--i:${i}`}>{x}</span></span>{i < p.length - 1 ? ' ' : ''}</>)}</E>

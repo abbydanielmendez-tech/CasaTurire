@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro'; import Titular from '../componentes/Titular.astro'; import Foto from '../componentes/Foto.astro'; import { rutas } from '../datos/hotel'; import { fotos as F } from '../datos/fotos';
+---
+<Base l="en" pagina="404" titulo="Page not found | Hotel Casa Turire" descripcion="This page does not exist. Go back to the Casa Turire home page.">
+  <section class="no"><Foto n="camino" alt={F.camino.en} sizes="(max-width: 960px) 100vw, 50vw" pronto /><div class="texto"><Titular t="This path ends here." como="h1" /><p>The page you were looking for has moved or no longer exists.</p><p lang="es">La página que buscaba cambió de lugar o ya no existe.</p><div class="botones"><a class="boton" href={rutas.inicio.en}>Back to the house</a><a class="boton boton--linea" href={rutas.inicio.es} lang="es">Volver a la casa</a></div></div></section>
+</Base>
+<style>.no { display: grid; grid-template-columns: 1fr 1fr; min-height: 92svh; } .no .texto { align-content: center; padding: calc(var(--cab) + 40px) var(--m) 80px clamp(24px, 6vw, 110px); } @media (max-width: 960px) { .no { grid-template-columns: 1fr; } .no > :global(.foto) { height: 56vw; margin-top: var(--cab); } .no .texto { padding: 44px var(--m) 80px; } }</style>
